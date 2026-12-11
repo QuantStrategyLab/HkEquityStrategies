@@ -28,6 +28,9 @@
   "owner_approval_paths": [
     ".github/workflows/",
     ".github/governance/",
-    ".github/scripts/"
+    ".github/scripts/",
+    "src/hk_equity_strategies/live_enablement_matrix.py",
+    "src/hk_equity_strategies/runtime_live_enablement_evidence.py",
+    "src/hk_equity_strategies/runtime_adapters.py"
   ]
 }
