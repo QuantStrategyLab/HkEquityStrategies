@@ -34,14 +34,14 @@ def test_drift_workflow_builds_and_wires_lifecycle_preflight() -> None:
     assert "ai_service_reviewers_json: ${{ vars.AI_SERVICE_REVIEWERS_JSON }}" in workflow
     assert "disable_legacy_pat_fallback:" in producer
     assert "disable_legacy_pat_fallback: ${{ github.event_name == 'workflow_dispatch' && inputs.disable_legacy_pat_fallback }}" in consumer
-    assert "qsl_drift_app_id: ${{ secrets.QSL_DRIFT_APP_ID || secrets.QSL_GITHUB_APP_ID }}" in consumer
+    assert "qsl_drift_app_id: ${{ secrets.QSL_DRIFT_APP_ID }}" in consumer
     assert (
         "qsl_drift_app_private_key: "
-        "${{ secrets.QSL_DRIFT_APP_PRIVATE_KEY || secrets.QSL_GITHUB_APP_PRIVATE_KEY }}"
+        "${{ secrets.QSL_DRIFT_APP_PRIVATE_KEY }}"
     ) in consumer
     assert (
         "snapshot_repository_token: "
         "${{ !(github.event_name == 'workflow_dispatch' && inputs.disable_legacy_pat_fallback) "
-        "&& (secrets.SNAPSHOT_REPOSITORY_TOKEN || secrets.QSL_REPO_SYNC_TOKEN || github.token) || '' }}"
+        "&& github.token || '' }}"
     ) in workflow
     assert "synthetic" not in workflow.lower()
